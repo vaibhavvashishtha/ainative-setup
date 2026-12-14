@@ -1,5 +1,7 @@
 # GitHub Codespaces (any computer, in the browser)
 
+> The short version is on the [front page](README.md). This page has more detail, including Claude Code.
+
 About 10 minutes, and nothing to install. A codespace is a Linux computer in the cloud with VS Code in your browser.
 It works on Windows, Mac, Linux and Chromebooks, including work laptops that block installs.
 

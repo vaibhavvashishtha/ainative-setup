@@ -1,5 +1,7 @@
 # Windows 10 or 11
 
+> The short version is on the [front page](README.md). This page has more detail, including Claude Code.
+
 About 20 minutes. You need an internet connection and permission to install apps. On a locked-down work laptop,
 use [Codespaces](codespaces.md) instead.
 

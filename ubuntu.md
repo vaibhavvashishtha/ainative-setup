@@ -1,5 +1,7 @@
 # Ubuntu 22.04 or 24.04
 
+> The short version is on the [front page](README.md). This page has more detail, including Claude Code.
+
 About 15 minutes. You need an internet connection and `sudo` (your login password). Other Debian-based Linux
 versions work the same way.
 

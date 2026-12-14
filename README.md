@@ -1,55 +1,119 @@
 # Set up the course labs on your own computer
 
-These guides get the AI-Native Full-Stack Engineering labs running on your own computer, for free or close to it.
-Every lab repo needs the same three things:
+This is optional: the class lab already has everything set up. Follow these steps to practise on your own computer.
+It takes about 20 minutes, and everything here is free.
 
-- **VS Code**, the editor;
-- **Git and Node 22 or later**, to get and run the lab;
-- **an AI coding assistant**: GitHub Copilot or Claude Code.
+You'll install **VS Code** (the editor), **Git** and **Node.js** (to get and run the labs), and **GitHub Copilot
+Free** (the AI assistant).
 
-## Pick one way to work
+## Step 1. Install the tools
 
-| | Way | Cost | What you install | Choose it if |
-|---|---|---|---|---|
-| **A** | **GitHub Codespaces**: VS Code in your browser | Free monthly allowance on a personal GitHub account | Nothing | You can't install software (a locked-down work laptop) or want to skip setup |
-| **B** | **VS Code + GitHub Copilot Free** | Free, with a monthly limit on chat and agent use | VS Code, Git, Node | You want a free setup on your own machine |
-| **C** | **VS Code + Claude Code** | A Claude subscription, or pay-as-you-go OpenRouter credit | VS Code, Git, Node, Claude Code | You want the same tool we use in class |
+### Windows 10 or 11
 
-Class demos use Claude Code (C). Copilot (B) covers most lab steps too: where a lab says `CLAUDE.md`, Copilot reads
-`.github/copilot-instructions.md`, and you work in Copilot Chat's **Agent** mode. You can start with B and add C
-later; nothing has to be undone.
+Open **PowerShell** from the Start menu (no need to run it as administrator) and paste these lines one at a time:
 
-## Then follow the guide for your computer
-
-- **Windows 10 or 11** → [windows.md](windows.md)
-- **Ubuntu 22.04 or 24.04** → [ubuntu.md](ubuntu.md)
-- **Any computer, in the browser** → [codespaces.md](codespaces.md)
-
-Each guide ends the same way: clone your lab, then `npm ci` and `npm run doctor`. The doctor ends with **ALL GOOD**,
-or a numbered list of what to fix.
-
-> **Using Copilot only?** Most labs' doctor also checks for Claude Code, so it lists `claude not found`. That
-> line is expected for you; everything else should be ✓.
-
-## Your lab repo
-
-Your trainer shares the link to each session's lab repo. The guides use this one as the example:
-
-```
-https://github.com/vaibhavvashishtha/c1-spec-boundaries-lab
+```powershell
+winget install -e --id Microsoft.VisualStudioCode
+winget install -e --id Git.Git
+winget install -e --id OpenJS.NodeJS.LTS
 ```
 
-Swap in your session's repo name wherever you see `c1-spec-boundaries-lab`.
+Then:
 
-## Keep your keys to yourself
+1. Open **VS Code**. Press **Ctrl + Shift + P**, type `Terminal: Select Default Profile`, and choose **Git Bash**.
+2. Open a terminal: **Terminal → New Terminal**. Use this terminal for everything below.
+3. Paste this once, so the lab scripts run correctly on Windows:
 
-If you use Claude Code with an OpenRouter key, the key is like a password:
+   ```bash
+   npm config set script-shell "C:\\Program Files\\Git\\bin\\bash.exe"
+   ```
 
-- never paste it into a lab repo, a commit, a chat or a screenshot;
-- give it a credit limit on OpenRouter, so a mistake can't run up a bill;
-- delete it on OpenRouter when the course ends.
+No `winget`? Download and run the installers from [code.visualstudio.com](https://code.visualstudio.com/),
+[git-scm.com](https://git-scm.com/download/win) and [nodejs.org](https://nodejs.org/) (keep the default options).
+
+### Ubuntu 22.04 or 24.04
+
+Open a terminal (**Ctrl + Alt + T**) and paste these lines one at a time:
+
+```bash
+sudo apt update && sudo apt install -y git curl ca-certificates
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+sudo snap install code --classic
+```
+
+### Check
+
+In the terminal:
+
+```bash
+node -v        # v22 or later
+git --version
+```
+
+If a command isn't found, close every terminal and VS Code window and open them again.
+
+## Step 2. Tell Git who you are
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+## Step 3. Turn on GitHub Copilot Free
+
+1. Make a free account at [github.com/signup](https://github.com/signup) if you don't have one.
+2. In VS Code, click the **Accounts** icon (bottom left) and sign in with GitHub. With no paid plan, you get
+   **Copilot Free**.
+3. Open the chat with **Ctrl + Alt + I**, and set the mode at the bottom of the chat to **Agent**.
+
+Wherever a lab says `CLAUDE.md`, Copilot uses `.github/copilot-instructions.md` instead. Copilot Free has a monthly
+limit; see what you've used at [github.com/settings/copilot](https://github.com/settings/copilot).
+
+## Step 4. Get your lab and check it
+
+Your trainer shares each session's lab link. This example uses Session 3–4's lab; use your session's name instead.
+
+```bash
+cd ~
+git clone https://github.com/vaibhavvashishtha/c1-spec-boundaries-lab.git
+cd c1-spec-boundaries-lab
+code .
+npm ci
+npm run doctor
+```
+
+`npm run doctor` ends with **ALL GOOD**, or a numbered list of what to fix. It may also say `claude not found`: that
+line is about Claude Code, which you haven't installed, so ignore it.
+
+You're ready. Open the lab's instructions (`LAB.md` or `LAB-S<n>.md`) in VS Code and start.
+
+---
+
+## Optional: Claude Code, the tool used in class
+
+Claude Code is not free: it needs a Claude subscription, or pay-as-you-go credit from OpenRouter. Install and
+connect it with the [Windows](windows.md#c-claude-code) or [Ubuntu](ubuntu.md#c-claude-code) guide, then run
+`npm run pin-sonnet` and `npm run doctor` in your lab. If you use an API key, never share it, commit it or paste
+it into a chat, and set a spending limit on it.
+
+## Can't install software? Use Codespaces
+
+On a work laptop that blocks installs, use **GitHub Codespaces**: the same VS Code and terminal in your browser,
+free for about 60 hours a month on a personal GitHub account, with Copilot already signed in. See
+[codespaces.md](codespaces.md).
 
 ## Something not working?
 
-Each guide ends with a table of common problems. If yours isn't there, send your trainer the full output of
-`npm run doctor` (it never shows keys).
+| You see | Do this |
+|---|---|
+| `node`, `git` or `code`: command not found | Close every terminal and VS Code window, open them again |
+| `node -v` is older than 22 | Windows: `winget upgrade OpenJS.NodeJS.LTS`. Ubuntu: run Step 1's `curl … setup_22.x` and `apt install` lines again |
+| Windows: `npm run doctor` fails with a Windows or WSL error | You skipped Step 1's `npm config set script-shell` line, or you're not in the Git Bash terminal |
+| Windows: "running scripts is disabled" | You're in PowerShell; use the Git Bash terminal in VS Code |
+| Ubuntu: `npm ci` fails with `EACCES` | Don't use `sudo` with npm. Delete the lab folder and clone it again |
+| Paste doesn't work in the Ubuntu terminal | **Ctrl + Shift + V** |
+| Copilot says you've reached your limit | It resets monthly. Meanwhile, you can use Claude Code (see above) |
+| Anything else | Send your trainer the full output of `npm run doctor` |
+
+More detail for each computer: [windows.md](windows.md) · [ubuntu.md](ubuntu.md) · [codespaces.md](codespaces.md)
